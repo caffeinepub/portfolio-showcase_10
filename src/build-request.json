@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Add Aerials category page",
+  "projectName": "Portfolio Showcase",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Add 'Aerials' as a new photo category to the backend data model and CRUD operations, supporting the same operations as existing categories (wedding, products, interiors, portraits, personal-stories)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "can you add aerials too"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend Photo type includes 'aerials' as a valid category value",
+        "getPhotosByCategory function returns aerial photos when queried with 'aerials' category",
+        "Admin users can add photos to the aerials category"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create an 'Aerials' category page at route /category/aerials following the same pattern as existing category pages, displaying aerial photography in a carousel view with like and zoom interactions",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "can you add aerials too"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Route /category/aerials renders the CategoryPage component with category parameter set to 'aerials'",
+        "Page displays aerial photos fetched from backend using useGetPhotosByCategory hook",
+        "Carousel navigation, like button, and zoom modal work consistently with other category pages",
+        "Navigation menu includes link to Aerials category page"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Update the HomePage animated collage to include aerial photos alongside photos from all other categories",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "can you add aerials too"
+        ]
+      },
+      "acceptanceCriteria": [
+        "HomePage fetches and displays aerial category photos in the animated collage",
+        "Aerial photos are integrated seamlessly with existing category photos in the masonry grid"
+      ]
+    }
+  ],
+  "constraints": [
+    "Maintain the single-actor backend architecture",
+    "Follow the existing category page pattern used for wedding, products, interiors, portraits, and personal-stories",
+    "Do not modify immutable frontend paths (useInternetIdentity.ts, useActor.ts, main.tsx, components/ui)"
+  ],
+  "nonGoals": [
+    "Changing the carousel or zoom interaction patterns",
+    "Modifying the visual theme or color palette",
+    "Adding new photo interaction features beyond existing like and zoom functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Aerial landscape photo showing rolling hills from above (aerial-landscape-1.dim_800x600.png)",
+      "Aerial cityscape photo with modern buildings and streets (aerial-cityscape-1.dim_800x600.png)",
+      "Aerial coastal photo showing beach and ocean from above (aerial-coastal-1.dim_800x600.png)",
+      "Aerial forest photo showing dense tree canopy from above (aerial-forest-1.dim_800x600.png)",
+      "Aerial mountain photo showing peaks and valleys (aerial-mountain-1.dim_800x600.png)"
+    ],
+    "edits": []
+  }
+}

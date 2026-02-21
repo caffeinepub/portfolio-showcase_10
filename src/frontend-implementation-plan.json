@@ -1,0 +1,49 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Aerials Category Page",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Create an 'Aerials' category page at route /category/aerials following the same pattern as existing category pages, displaying aerial photography in a carousel view with like and zoom interactions",
+      "acceptanceCriteria": [
+        "Route /category/aerials renders the CategoryPage component with category parameter set to 'aerials'",
+        "Page displays aerial photos fetched from backend using useGetPhotosByCategory hook",
+        "Carousel navigation, like button, and zoom modal work consistently with other category pages",
+        "Navigation menu includes link to Aerials category page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route configuration for /category/aerials that renders CategoryPage with category='aerials'. Follow the existing pattern used for wedding, products, interiors, portraits, and personal-stories routes."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Add aerial photography static placeholder images to the placeholderImages mapping for the 'aerials' category. Use the generated images: frontend/public/assets/generated/aerial-landscape-1.dim_800x600.png, frontend/public/assets/generated/aerial-cityscape-1.dim_800x600.png, frontend/public/assets/generated/aerial-coastal-1.dim_800x600.png, frontend/public/assets/generated/aerial-forest-1.dim_800x600.png, frontend/public/assets/generated/aerial-mountain-1.dim_800x600.png. Ensure the category title displays 'Aerials' with appropriate description text."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Add 'Aerials' navigation link to both desktop and mobile menus. Insert the link in the navigation menu alongside existing category links (Wedding, Products, Interiors & Architectures, Portraits, Personal Stories) pointing to /category/aerials."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Update the HomePage animated collage to include aerial photos alongside photos from all other categories",
+      "acceptanceCriteria": [
+        "HomePage fetches and displays aerial category photos in the animated collage",
+        "Aerial photos are integrated seamlessly with existing category photos in the masonry grid"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add aerial category to the collage photo fetching logic. Include useGetPhotosByCategory hook call for Category.aerials and merge the aerial photos into the combinedImages array that feeds the AnimatedCollage component. Add aerial placeholder images (frontend/public/assets/generated/aerial-landscape-1.dim_800x600.png, frontend/public/assets/generated/aerial-cityscape-1.dim_800x600.png, frontend/public/assets/generated/aerial-coastal-1.dim_800x600.png) to the staticPlaceholderImages array to ensure the collage displays aerial content even before backend data is available."
+        }
+      ]
+    }
+  ]
+}

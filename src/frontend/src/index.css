@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        
+        /* Warm monochrome palette with amber accents */
+        --background: 0.98 0 0;
+        --foreground: 0.15 0 0;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.15 0 0;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.15 0 0;
+        
+        --primary: 0.20 0 0;
+        --primary-foreground: 0.98 0 0;
+        
+        --secondary: 0.95 0 0;
+        --secondary-foreground: 0.20 0 0;
+        
+        --muted: 0.96 0 0;
+        --muted-foreground: 0.50 0 0;
+        
+        --accent: 0.88 0.08 60;
+        --accent-foreground: 0.20 0 0;
+        
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.98 0 0;
+        
+        --border: 0.90 0 0;
+        --input: 0.90 0 0;
+        --ring: 0.88 0.08 60;
+        
+        --chart-1: 0.70 0.15 45;
+        --chart-2: 0.65 0.12 30;
+        --chart-3: 0.60 0.10 15;
+        --chart-4: 0.55 0.08 60;
+        --chart-5: 0.50 0.06 75;
+    }
+
+    .dark {
+        --background: 0.12 0 0;
+        --foreground: 0.95 0 0;
+        
+        --card: 0.18 0 0;
+        --card-foreground: 0.95 0 0;
+        
+        --popover: 0.15 0 0;
+        --popover-foreground: 0.95 0 0;
+        
+        --primary: 0.88 0.08 60;
+        --primary-foreground: 0.15 0 0;
+        
+        --secondary: 0.25 0 0;
+        --secondary-foreground: 0.95 0 0;
+        
+        --muted: 0.22 0 0;
+        --muted-foreground: 0.65 0 0;
+        
+        --accent: 0.88 0.08 60;
+        --accent-foreground: 0.95 0 0;
+        
+        --destructive: 0.60 0.25 25;
+        --destructive-foreground: 0.15 0 0;
+        
+        --border: 0.25 0 0;
+        --input: 0.25 0 0;
+        --ring: 0.88 0.08 60;
+        
+        --chart-1: 0.70 0.15 45;
+        --chart-2: 0.65 0.12 30;
+        --chart-3: 0.60 0.10 15;
+        --chart-4: 0.55 0.08 60;
+        --chart-5: 0.50 0.06 75;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-feature-settings: 'rlig' 1, 'calt' 1;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    /* Image protection */
+    img {
+        user-select: none;
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
+    }
+    
+    img::selection {
+        background: transparent;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
